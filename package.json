@@ -1,0 +1,46 @@
+{
+  "name": "jp-tax-mcp",
+  "version": "0.1.0",
+  "description": "日本の税計算(源泉徴収・副業の申告要否・インボイス特例・医療費控除・不動産所得、令和8年分)を MCP ツールとして提供するローカルサーバー。依存パッケージなし。",
+  "type": "commonjs",
+  "private": true,
+  "main": "src/protocol.js",
+  "bin": {
+    "jp-tax-mcp": "server.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/mcp.test.js",
+    "sync-engines": "node scripts/sync-engines.js",
+    "check-engines": "node scripts/sync-engines.js --check"
+  },
+  "files": [
+    "server.js",
+    "src/",
+    "engines/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "japan",
+    "tax",
+    "確定申告",
+    "源泉徴収",
+    "インボイス"
+  ],
+  "author": "AI創業記",
+  "homepage": "https://github.com/ai-sogyoki/jp-tax-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ai-sogyoki/jp-tax-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ai-sogyoki/jp-tax-mcp/issues"
+  },
+  "license": "MIT"
+}
