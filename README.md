@@ -85,28 +85,22 @@ claude mcp add jp-tax -- node C:/tools/jp-tax-mcp/server.js
 - initialize 方式: `initialize`(クライアントの版に対応していればその版を、していなければ 2025-11-25 を返す)、`notifications/initialized`、`ping`、`tools/list`、`tools/call`
 - 未知のメソッドは `-32601`、パラメータの誤り(未知のツール名など)は `-32602`
 
-### Streamable HTTP(Cloudflare Worker)への組み込み(未実装・メモ)
+### リモート版(Cloudflare Workers / Streamable HTTP)
 
-プロトコル処理は `src/protocol.js` の純粋関数 `handle(message)` にまとめてあり、トランスポートに依存しません。
-HTTP 版を作るときは、Worker の `POST /mcp` で受け取った JSON を `handle()` に渡し、戻り値を JSON で返すだけです。
+`worker.mjs` が Cloudflare Worker の入口です。プロトコル処理は stdio 版と同じ `handle()` を使い、サーバーは状態を持ちません。
 
-```js
-const { handle } = require("jp-tax-mcp/src/protocol.js");
-// POST /mcp
-const response = handle(await request.json());
-return response
-  ? new Response(JSON.stringify(response), { headers: { "Content-Type": "application/json" } })
-  : new Response(null, { status: 202 }); // 通知には本文なしで 202
-```
+- `POST /mcp`: JSON-RPC を1件受け取り、JSON で返します(通知は 202・本文なし)。バッチは非対応
+- `GET /mcp`: 405(サーバーからのストリーム配信はしません)
+- `GET /`・`/privacy`: 説明とプライバシーポリシー
+- `Origin` ヘッダーがある場合は claude.ai / claude.com / localhost だけを許可。`MCP-Protocol-Version` ヘッダーが非対応の版なら 400
 
-実装時に追加で必要なこと: `MCP-Protocol-Version` ヘッダーと `_meta` の版の一致確認、`Origin` ヘッダーの検証、
-仕様が定める HTTP ステータス(必須フィールド欠落は 400 など)。サーバーは状態を持たないので、セッション管理は不要です。
-`engines/*.js` は UMD 形式(CommonJS の `require` で読み込める)なので、wrangler(esbuild)でまとめて配布できる見込みです(未検証)。
+設定は `wrangler.jsonc`。Cloudflare の Git 連携でこのリポジトリをつなぐと、`main` への push で自動デプロイされます。
 
 ## 開発
 
 ```sh
 node tests/mcp.test.js          # プロトコル・5ツールの計算例・stdio のE2E
+node tests/worker.test.mjs      # Worker 版(HTTP)の入口
 node scripts/sync-engines.js    # サイトの assets/*.js を engines/ にコピー
 node scripts/sync-engines.js --check   # engines/ がサイトと一致しているか確認
 ```

@@ -10,12 +10,13 @@
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node tests/mcp.test.js",
+    "test": "node tests/mcp.test.js && node tests/worker.test.mjs",
     "sync-engines": "node scripts/sync-engines.js",
     "check-engines": "node scripts/sync-engines.js --check"
   },
   "files": [
     "server.js",
+    "worker.mjs",
     "src/",
     "engines/",
     "README.md",
