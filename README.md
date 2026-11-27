@@ -96,6 +96,12 @@ claude mcp add jp-tax -- node C:/tools/jp-tax-mcp/server.js
 
 設定は `wrangler.jsonc`。Cloudflare の Git 連携でこのリポジトリをつなぐと、`main` への push で自動デプロイされます。
 
+## 計算ベンチマーク(jp-tax-bench)
+
+[`bench/`](bench/) に、LLM が令和8年分の税金を正しく計算できるかを測る **120問の問題集と採点の仕組み** があります。
+正解はこのサーバーの計算エンジンが出し、テストで国税庁の式から全問を計算し直して確かめています。
+LLM 単体と、このサーバーのツールを使わせた場合を、同じ問題で比べられます(自分の API キー、またはローカルの LLM で実行)。詳しくは [bench/README.md](bench/README.md)。
+
 ## 開発
 
 ```sh
@@ -103,6 +109,7 @@ node tests/mcp.test.js          # プロトコル・5ツールの計算例・std
 node tests/worker.test.mjs      # Worker 版(HTTP)の入口
 node scripts/sync-engines.js    # サイトの assets/*.js を engines/ にコピー
 node scripts/sync-engines.js --check   # engines/ がサイトと一致しているか確認
+node bench/test.js              # ベンチの問題の再現・独立検算・採点
 ```
 
 計算モジュールは [AI創業記 ツールサイト](https://ai-sogyoki-github-io.ai-sogyoki.workers.dev/) と共通です(ソース: [ai-sogyoki/ai-sogyoki.github.io](https://github.com/ai-sogyoki/ai-sogyoki.github.io) の `assets/`)。

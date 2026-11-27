@@ -10,7 +10,7 @@
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node tests/mcp.test.js && node tests/worker.test.mjs",
+    "test": "node tests/mcp.test.js && node tests/worker.test.mjs && node bench/test.js",
     "sync-engines": "node scripts/sync-engines.js",
     "check-engines": "node scripts/sync-engines.js --check"
   },
