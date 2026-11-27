@@ -1,6 +1,6 @@
 {
   "source": "ai-sogyoki.github.io/assets",
-  "syncedAt": "2026-11-27T01:33:42.630Z",
+  "syncedAt": "2026-11-27T01:58:17.452Z",
   "files": {
     "withholding.js": {
       "sha256": "f8e5dbff79398d15fcadace971249ad4263c2beaeb5c207ede9da75f28cc1ef3",
@@ -19,7 +19,7 @@
       "bytes": 9051
     },
     "fudosan.js": {
-      "sha256": "530728dc0b07b3d043c1c46c96767154604c93cc87b81c42946ff1bb097a6eb3",
+      "sha256": "c55af576299d56703d8046b8049917bd798b693a7ee1545aef991f86ac509e7d",
       "bytes": 18198
     }
   }

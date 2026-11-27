@@ -379,7 +379,7 @@ test("engines/manifest.json", () => {
   const names = Object.keys(manifest.files);
   assert.deepEqual(names.sort(), ["fudosan.js", "fukugyo.js", "invoice.js", "iryohi.js", "withholding.js"]);
   for (const n of names) {
-    const hash = crypto.createHash("sha256").update(fs.readFileSync(path.join(dir, n))).digest("hex");
+    const hash = crypto.createHash("sha256").update(fs.readFileSync(path.join(dir, n), "utf8").replace(/\r\n/g, "\n")).digest("hex"); // 改行コードの違いは無視
     assert.equal(hash, manifest.files[n].sha256, n + " が同期後に手で変更されています");
   }
 });

@@ -22,7 +22,8 @@ const SRC = srcArg
   ? path.resolve(srcArg)
   : path.resolve(ROOT, "..", "..", "sites", "ai-sogyoki.github.io", "assets");
 
-const sha256 = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
+// 改行コード(CRLF/LF)の違いでハッシュが変わらないよう、LF にそろえてから計算する
+const sha256 = (buf) => crypto.createHash("sha256").update(buf.toString("utf8").replace(/\r\n/g, "\n")).digest("hex");
 
 if (!fs.existsSync(SRC)) {
   console.error("コピー元が見つかりません: " + SRC);
